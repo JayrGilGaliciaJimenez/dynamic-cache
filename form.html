@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario | PWA Demo</title>
+  <link rel="stylesheet" href="./estilos.css">
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+
+  <!-- Indica a Safari que la aplicación puede ejecutarse en modo fullscreen/standalone -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <!-- Define el estilo de la barra de estado (hora, batería) en iOS -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Icono principal de alta resolución para la pantalla de inicio de iOS -->
+  <link rel="apple-touch-icon" href="/images/icons/apple-icon-180x180.png" sizes="180x180">
+  <!-- Opcional: Icono sin el efecto de brillo que Safari aplica por defecto (si quieres control total) -->
+  <link rel="apple-touch-icon-precomposed" href="/images/icons/icon-ios-precomposed.png">
+
+
+  <link rel="manifest" href="./manifest.json">
+
+
+</head>
+
+<body>
+  <nav class="menu">
+    <a href="./index.html">Inicio</a>
+    <a href="./calendar.html">Calendario</a>
+    <a href="./form.html" class="activo">Formulario</a>
+  </nav>
+
+  <main class="contenido">
+    <h1>Registra tu evento</h1>
+    <form class="formulario">
+      <label for="nombre">Nombre del evento</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Reunión semanal" required>
+
+      <label for="categoria">Categoría</label>
+      <select id="categoria" name="categoria" class="selector-categoria" multiple>
+        <option value="marketing">Marketing</option>
+        <option value="ventas">Ventas</option>
+        <option value="desarrollo">Desarrollo</option>
+        <option value="soporte">Soporte</option>
+        <option value="finanzas">Finanzas</option>
+      </select>
+
+      <label for="fecha">Fecha</label>
+      <input type="date" id="fecha" name="fecha" required>
+
+      <button type="submit">Guardar</button>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const initializeSelect2 = () => {
+        if (window.jQuery && typeof jQuery.fn.select2 === 'function') {
+          jQuery('.selector-categoria').select2({
+            placeholder: 'Selecciona una o más categorías',
+            width: '100%'
+          });
+        } else {
+          console.error('Select2 no se cargó correctamente.');
+        }
+      };
+
+      if (document.readyState === 'complete') {
+        initializeSelect2();
+      } else {
+        window.addEventListener('load', initializeSelect2);
+      }
+    });
+  </script>
+  <script src="./main.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario | PWA Demo</title>
+  <link rel="stylesheet" href="./estilos.css">
+
+  <link rel="manifest" href="./manifest.json">
+
+
+
+  <!-- Indica a Safari que la aplicación puede ejecutarse en modo fullscreen/standalone -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <!-- Define el estilo de la barra de estado (hora, batería) en iOS -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Icono principal de alta resolución para la pantalla de inicio de iOS -->
+  <link rel="apple-touch-icon" href="/images/icons/apple-icon-180x180.png" sizes="180x180">
+  <!-- Opcional: Icono sin el efecto de brillo que Safari aplica por defecto (si quieres control total) -->
+  <link rel="apple-touch-icon-precomposed" href="/images/icons/icon-ios-precomposed.png">
+
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const calendarEl = document.getElementById('calendar');
+      const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth'
+      });
+      calendar.render();
+    });
+  </script>
+</head>
+
+<body>
+  <nav class="menu">
+    <a href="./index.html">Inicio</a>
+    <a href="./calendar.html" class="activo">Calendario</a>
+    <a href="./form.html">Formulario</a>
+  </nav>
+
+  <main class="contenido">
+    <h1>Agenda tus eventos</h1>
+    <div id="calendar" class="calendar"></div>
+  </main>
+
+  <script src="./main.js" defer></script>
+</body>
+
+</html>

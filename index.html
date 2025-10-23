@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | PWA Demo</title>
+  <link rel="stylesheet" href="./estilos.css">
+
+  <!-- Indica a Safari que la aplicación puede ejecutarse en modo fullscreen/standalone -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <!-- Define el estilo de la barra de estado (hora, batería) en iOS -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Icono principal de alta resolución para la pantalla de inicio de iOS -->
+  <link rel="apple-touch-icon" href="/images/icons/apple-icon-180x180.png" sizes="180x180">
+  <!-- Opcional: Icono sin el efecto de brillo que Safari aplica por defecto (si quieres control total) -->
+  <link rel="apple-touch-icon-precomposed" href="/images/icons/icon-ios-precomposed.png">
+
+  <link rel="manifest" href="./manifest.json">
+
+</head>
+<body>
+  <nav class="menu">
+    <a href="./index.html" class="activo">Inicio</a>
+    <a href="./calendar.html">Calendario</a>
+    <a href="./form.html">Formulario</a>
+  </nav>
+
+  <main class="contenido">
+    <h1>Bienvenido</h1>
+    <p>
+      Esta aplicación demuestra una estrategia <strong>Cache First, Network Fallback</strong> con
+      un caché dinámico que se llena al visitar las secciones de Calendario y Formulario.
+    </p>
+  </main>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>
